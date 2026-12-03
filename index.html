@@ -3,86 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abdessadeq, samedi 15 h</title>
+<title>Bientôt ensemble</title>
 <meta name="description" content="Abdessadeq arrive samedi 5 décembre à 15 h.">
-<meta property="og:title" content="Abdessadeq arrive samedi à 15 h">
-<meta property="og:description" content="Ouvre le lien : le compteur tourne jusqu'au rendez-vous.">
+<meta property="og:title" content="Bientôt ensemble ♥">
+<meta property="og:description" content="Abdessadeq arrive samedi à 15 h. Ouvre le lien : le compteur tourne.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://mz3x.github.io/compte-a-rebours/og.png">
+<meta property="og:image" content="https://mz3x.github.io/bientot-ensemble/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="theme-color" content="#0e4d45">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e4d45'/%3E%3Ccircle cx='32' cy='34' r='18' fill='none' stroke='%23f4efe6' stroke-width='5'/%3E%3Cpath d='M32 22v12l8 5' stroke='%23f2a516' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#5c0d1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235c0d1d'/%3E%3Cpath d='M32 50C16 39 10 31 10 23a10 10 0 0 1 22-5 10 10 0 0 1 22 5c0 8-6 16-22 27z' fill='%23f3c6cf'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: complice et court, un message entre proches.
-   IDEA: le tableau des départs d'une gare : une seule ligne, l'heure qui descend.
-   PICTURE: le compteur en grands chiffres, sur un fond de zellige discret.
-   COLOUR and TYPE: vert zellige, blanc cassé, safran ; Sofia Sans Condensed + Instrument Sans.
-   LAYOUT: un seul écran centré. */
-:root{--bg:#0e4d45;--panel:#0a3b35;--ink:#f4efe6;--soft:#b9d6cf;--acc:#f2a516;--line:rgba(244,239,230,.16)}
+/* VOICE: tendre, discret, une lettre qu'on ouvre.
+   IDEA: le faire-part : un cœur tracé à la main, un prénom à la plume, des chiffres sur cartes crème.
+   PICTURE: le cœur qui bat à chaque seconde au-dessus du compteur, sur un fond bordeaux aux lumières douces.
+   COLOUR and TYPE: bordeaux profond, crème, rose poudré ; Parisienne pour le prénom, Cormorant Garamond pour le reste.
+   LAYOUT: un seul écran centré, comme une carte. */
+:root{--wine:#5c0d1d;--wine2:#3d0712;--cream:#f8eee6;--blush:#f3c6cf;--rose:#e0607e;--gold:#e6b98a}
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:dark}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.5'%3E%3Cpath d='M40 6l9 25 25 9-25 9-9 25-9-25-25-9 25-9z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");}
-main{width:min(100%,780px);padding:clamp(28px,6vw,64px) max(5vw,16px);text-align:center}
+body{margin:0;min-height:100vh;display:grid;place-items:center;color:var(--cream);overflow-x:clip;
+ font:18px/1.5 "Cormorant Garamond",Georgia,serif;
+ background:
+  radial-gradient(circle at 18% 22%,rgba(243,198,207,.18),transparent 28%),
+  radial-gradient(circle at 82% 30%,rgba(230,185,138,.14),transparent 24%),
+  radial-gradient(circle at 70% 85%,rgba(224,96,126,.20),transparent 30%),
+  radial-gradient(circle at 25% 80%,rgba(243,198,207,.10),transparent 22%),
+  linear-gradient(160deg,var(--wine),var(--wine2));}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;bottom:-40px;width:var(--s);height:var(--s);opacity:0;animation:rise var(--d) linear var(--w) infinite}
+.sky i::before{content:"";position:absolute;inset:0;background:var(--blush);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 56C14 43 6 33 6 23a13 13 0 0 1 26-6 13 13 0 0 1 26 6c0 10-8 20-26 33z'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 56C14 43 6 33 6 23a13 13 0 0 1 26-6 13 13 0 0 1 26 6c0 10-8 20-26 33z'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes rise{0%{transform:translateY(0) rotate(-8deg);opacity:0}10%{opacity:.35}90%{opacity:.25}100%{transform:translateY(-110vh) rotate(10deg);opacity:0}}
+main{position:relative;width:min(100%,760px);padding:clamp(28px,6vw,60px) max(5vw,16px);text-align:center}
 [hidden]{display:none!important}
-h1{font:800 clamp(44px,11vw,84px)/1.02 "Sofia Sans Condensed",sans-serif;margin:0}
-.sub{color:var(--soft);font-size:clamp(18px,3vw,22px);margin:6px 0 22px}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,14px);background:var(--panel);border-radius:18px;padding:clamp(12px,3vw,22px);box-shadow:0 22px 44px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
-.cell{background:rgba(255,255,255,.05);border-radius:12px;padding:clamp(10px,2.4vw,18px) 4px;position:relative;overflow:hidden}
-.cell::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.35)}
-.num{display:block;font:800 clamp(48px,13vw,112px)/1 "Sofia Sans Condensed",sans-serif;font-variant-numeric:tabular-nums}
-.cell:last-child .num{color:var(--acc)}
-.lab{display:block;margin-top:6px;color:var(--soft);font-size:14px}
-.when{margin:26px 0 2px;font-size:19px}
-.when b{color:var(--acc);font-weight:600;white-space:nowrap}
-.small{color:var(--soft);font-size:14px;margin:0}
-.done{font:800 clamp(44px,11vw,92px)/1.05 "Sofia Sans Condensed",sans-serif;color:var(--acc);margin:6px 0 0}
-.btn{appearance:none;margin-top:26px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 15px/1 "Instrument Sans",sans-serif;padding:0 20px;min-height:44px;border-radius:999px;cursor:pointer}
-.btn:hover{background:rgba(255,255,255,.12)}
-.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-@media(max-width:600px){.lab{font-size:13px}}
+.heart{width:clamp(70px,14vw,104px);height:auto;display:block;margin:0 auto 4px;overflow:visible}
+.heart path{fill:none;stroke:var(--rose);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:260;animation:draw 2.2s ease forwards}
+.heart .fill{fill:var(--rose);stroke:none;opacity:0;animation:fillin .8s ease 2s forwards}
+.heart.beat{animation:beat .45s ease}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillin{to{opacity:.9}}
+@keyframes beat{0%{transform:scale(1)}30%{transform:scale(1.12)}60%{transform:scale(.97)}100%{transform:scale(1)}}
+.caps{font-weight:600;font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0}
+h1{font:400 clamp(58px,14vw,112px)/1.05 "Parisienne",cursive;margin:2px 0 0;color:var(--cream);text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.sub{font-style:italic;font-size:clamp(20px,3.4vw,26px);margin:0 0 24px;color:var(--blush)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,18px);max-width:600px;margin:0 auto}
+.card{background:var(--cream);color:var(--wine);border-radius:14px;padding:clamp(12px,2.6vw,20px) 4px clamp(10px,2vw,14px);position:relative;box-shadow:0 18px 36px -16px rgba(0,0,0,.55)}
+.card::after{content:"";position:absolute;left:0;right:0;top:46%;height:1px;background:rgba(92,13,29,.14)}
+.num{display:block;font:600 clamp(50px,13vw,104px)/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums}
+.lab{display:block;margin-top:4px;font-size:15px;color:#8c4a57}
+.when{margin:28px 0 4px;font-size:clamp(20px,3.2vw,24px)}
+.when b{font-weight:600;color:var(--cream)}
+.small{margin:0;color:var(--blush);font-size:16px}
+.quote{margin:22px auto 0;max-width:30ch;font-style:italic;font-size:clamp(21px,3.4vw,26px);color:var(--cream)}
+.done{font:400 clamp(60px,14vw,110px)/1.05 "Parisienne",cursive;color:var(--blush);margin:4px 0 0}
+.btn{appearance:none;margin-top:26px;border:1px solid rgba(248,238,230,.45);background:transparent;color:var(--cream);font:600 16px/1 "Cormorant Garamond",serif;letter-spacing:.04em;padding:0 22px;min-height:46px;border-radius:999px;cursor:pointer}
+.btn:hover{background:rgba(248,238,230,.1)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:600px){.lab{font-size:14px}.caps{font-size:12px;letter-spacing:.24em}}
+@media(prefers-reduced-motion:reduce){.sky{display:none}.heart path{animation:none;stroke-dashoffset:0}.heart .fill{animation:none;opacity:.9}.heart.beat{animation:none}}
 </style>
 </head>
 <body>
+<div class="sky" id="sky" aria-hidden="true"></div>
 <main>
+  <svg class="heart" id="heart" viewBox="0 0 100 92" aria-hidden="true">
+    <path class="fill" d="M50 84C22 64 8 49 8 31 8 17 19 8 31 8c9 0 15 5 19 12 4-7 10-12 19-12 12 0 23 9 23 23 0 18-14 33-42 53z"/>
+    <path d="M50 84C22 64 8 49 8 31 8 17 19 8 31 8c9 0 15 5 19 12 4-7 10-12 19-12 12 0 23 9 23 23 0 18-14 33-42 53z"/>
+  </svg>
+  <p class="caps">Bientôt ensemble</p>
   <h1>Abdessadeq</h1>
   <p class="sub" id="sub">arrive dans</p>
   <div class="board" id="board" role="timer">
-    <div class="cell"><span class="num" id="h">--</span><span class="lab">heures</span></div>
-    <div class="cell"><span class="num" id="m">--</span><span class="lab">minutes</span></div>
-    <div class="cell"><span class="num" id="s">--</span><span class="lab">secondes</span></div>
+    <div class="card"><span class="num" id="h">--</span><span class="lab">heures</span></div>
+    <div class="card"><span class="num" id="m">--</span><span class="lab">minutes</span></div>
+    <div class="card"><span class="num" id="s">--</span><span class="lab">secondes</span></div>
   </div>
-  <p class="done" id="done" hidden>C'est l'heure !</p>
-  <p class="when">Rendez-vous <b>samedi 5 décembre à 15 h</b></p>
+  <p class="done" id="done" hidden>Enfin ensemble</p>
+  <p class="when">Samedi 5 décembre, <b>15 h</b></p>
   <p class="small">heure du Maroc</p>
-  <button class="btn" id="ics" type="button">Ajouter à mon agenda</button>
+  <p class="quote">Chaque seconde nous rapproche.</p>
+  <button class="btn" id="ics" type="button">♥ Ajouter à mon agenda</button>
 </main>
 <script>
 {
   const T = Date.UTC(2026, 11, 5, 15, 0, 0); // samedi 5 décembre 2026, 15 h au Maroc (GMT)
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const sky = $('sky');
+  sky.innerHTML = Array.from({ length: 14 }, (_, i) =>
+    `<i style="left:${(i * 7.3 + 3) % 100}%;--s:${10 + (i * 7) % 18}px;--d:${14 + (i * 5) % 12}s;--w:${-(i * 2.3).toFixed(1)}s"></i>`).join('');
+
+  const heart = $('heart');
+  const beat = () => { if (calm) return; heart.classList.remove('beat'); void heart.getBoundingClientRect(); heart.classList.add('beat'); };
+
   const tick = () => {
     const left = Math.floor((T - Date.now()) / 1000);
     if (left <= 0) {
       $('board').hidden = true; $('sub').hidden = true; $('done').hidden = false;
-      document.title = "Abdessadeq : c'est l'heure";
+      document.title = 'Enfin ensemble ♥';
       return;
     }
     const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
     $('h').textContent = h; $('m').textContent = pad(m); $('s').textContent = pad(s);
-    document.title = 'Abdessadeq dans ' + h + ' h ' + pad(m) + ' min';
+    document.title = 'Abdessadeq dans ' + h + ' h ' + pad(m) + ' min ♥';
+    beat();
     setTimeout(tick, 1000 - (Date.now() % 1000));
   };
   tick();
+
   $('ics').onclick = () => {
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//compte-a-rebours//FR', 'BEGIN:VEVENT',
-      'UID:20261205T150000Z-abdessadeq@compte-a-rebours', 'DTSTAMP:20261203T000000Z',
-      'DTSTART:20261205T150000Z', 'DTEND:20261205T160000Z', 'SUMMARY:Rendez-vous avec Abdessadeq',
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//bientot-ensemble//FR', 'BEGIN:VEVENT',
+      'UID:20261205T150000Z-abdessadeq@bientot-ensemble', 'DTSTAMP:20261203T000000Z',
+      'DTSTART:20261205T150000Z', 'DTEND:20261205T160000Z', 'SUMMARY:Rendez-vous avec Abdessadeq ♥',
       'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:Rendez-vous avec Abdessadeq', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a');
