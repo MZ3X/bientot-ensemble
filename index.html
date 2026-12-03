@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compte à rebours</title>
-<meta name="description" content="Un lien qui compte les heures jusqu'au rendez-vous.">
-<meta property="og:title" content="Compte à rebours">
+<title>Abdessadeq, samedi 15 h</title>
+<meta name="description" content="Abdessadeq arrive samedi 5 décembre à 15 h.">
+<meta property="og:title" content="Abdessadeq arrive samedi à 15 h">
 <meta property="og:description" content="Ouvre le lien : le compteur tourne jusqu'au rendez-vous.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mz3x.github.io/compte-a-rebours/og.png">
@@ -15,277 +15,81 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e4d45'/%3E%3Ccircle cx='32' cy='34' r='18' fill='none' stroke='%23f4efe6' stroke-width='5'/%3E%3Cpath d='M32 22v12l8 5' stroke='%23f2a516' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: complice et court, un message entre proches.
    IDEA: le tableau des départs d'une gare : une seule ligne, l'heure qui descend.
    PICTURE: le compteur en grands chiffres, sur un fond de zellige discret.
    COLOUR and TYPE: vert zellige, blanc cassé, safran ; Sofia Sans Condensed + Instrument Sans.
-   LAYOUT: une colonne centrée ; le créateur de lien suit la même carte. */
-:root{--bg:#0e4d45;--deep:#08302b;--panel:#0a3b35;--ink:#f4efe6;--soft:#b9d6cf;--acc:#f2a516;--line:rgba(244,239,230,.16)}
+   LAYOUT: un seul écran centré. */
+:root{--bg:#0e4d45;--panel:#0a3b35;--ink:#f4efe6;--soft:#b9d6cf;--acc:#f2a516;--line:rgba(244,239,230,.16)}
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:dark}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.5'%3E%3Cpath d='M40 6l9 25 25 9-25 9-9 25-9-25-25-9 25-9z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");}
-main{width:min(100%,780px);margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px) 48px;text-align:center}
+main{width:min(100%,780px);padding:clamp(28px,6vw,64px) max(5vw,16px);text-align:center}
 [hidden]{display:none!important}
-h1{font:800 clamp(38px,9vw,72px)/1.03 "Sofia Sans Condensed",sans-serif;margin:0;text-wrap:balance}
-.sub{color:var(--soft);font-size:clamp(17px,3vw,21px);margin:8px 0 22px}
-.board{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(8px,2vw,14px);background:var(--panel);border-radius:18px;padding:clamp(12px,3vw,22px);box-shadow:0 22px 44px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+h1{font:800 clamp(44px,11vw,84px)/1.02 "Sofia Sans Condensed",sans-serif;margin:0}
+.sub{color:var(--soft);font-size:clamp(18px,3vw,22px);margin:6px 0 22px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,14px);background:var(--panel);border-radius:18px;padding:clamp(12px,3vw,22px);box-shadow:0 22px 44px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
 .cell{background:rgba(255,255,255,.05);border-radius:12px;padding:clamp(10px,2.4vw,18px) 4px;position:relative;overflow:hidden}
 .cell::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.35)}
-.num{display:block;font:800 clamp(44px,12vw,108px)/1 "Sofia Sans Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.num{display:block;font:800 clamp(48px,13vw,112px)/1 "Sofia Sans Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .cell:last-child .num{color:var(--acc)}
 .lab{display:block;margin-top:6px;color:var(--soft);font-size:14px}
-.bar{height:8px;border-radius:8px;background:var(--line);margin:18px auto 6px;overflow:hidden;max-width:520px}
-.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:8px;transition:width .6s}
+.when{margin:26px 0 2px;font-size:19px}
+.when b{color:var(--acc);font-weight:600;white-space:nowrap}
 .small{color:var(--soft);font-size:14px;margin:0}
-.when{margin:22px 0 4px;font-size:18px}
-.when b{color:var(--acc);font-weight:600}
-.where{margin:0;color:var(--soft)}
-.where a{color:var(--ink)}
-.note{margin:18px auto 0;max-width:520px;font-size:18px;font-style:italic}
 .done{font:800 clamp(44px,11vw,92px)/1.05 "Sofia Sans Condensed",sans-serif;color:var(--acc);margin:6px 0 0}
-.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
-.btn{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 15px/1 "Instrument Sans",sans-serif;padding:0 18px;min-height:44px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn{appearance:none;margin-top:26px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 15px/1 "Instrument Sans",sans-serif;padding:0 20px;min-height:44px;border-radius:999px;cursor:pointer}
 .btn:hover{background:rgba(255,255,255,.12)}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.btn.main{background:var(--acc);border-color:var(--acc);color:#1d1606}
-.btn.wa{background:#25d366;border-color:#25d366;color:#06240f}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--deep);padding:10px 16px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.on{opacity:1}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:start;background:var(--panel);border-radius:18px;padding:clamp(16px,3vw,24px);margin-top:26px}
-label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
-label.full{grid-column:1/-1}
-input,select{font:16px "Instrument Sans",sans-serif;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px;width:100%}
-input::placeholder{color:#7fa39b}
-.err{grid-column:1/-1;color:#ffb4a6;margin:0;font-size:14px}
-.prev{margin-top:30px}
-.prev .small{margin-bottom:10px}
-.foot{margin-top:40px;color:var(--soft);font-size:13px}
-.foot a{color:var(--soft)}
-@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.lab{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){.lab{font-size:13px}}
 </style>
 </head>
 <body>
-
-<main id="view" hidden>
-  <h1 id="vTitle"></h1>
-  <p class="sub" id="vSub">dans</p>
-  <div id="vBoard" class="board"></div>
-  <p class="done" id="vDone" hidden>C'est l'heure !</p>
-  <div class="bar" id="vBarWrap"><i id="vBar"></i></div>
-  <p class="small" id="vPct"></p>
-  <p class="when">Rendez-vous <b id="vWhen"></b></p>
-  <p class="small" id="vLocal"></p>
-  <p class="where" id="vWhere" hidden></p>
-  <p class="note" id="vNote" hidden></p>
-  <div class="acts">
-    <button class="btn main" id="vShare" type="button">Partager</button>
-    <button class="btn" id="vIcs" type="button">Ajouter à mon agenda</button>
-    <a class="btn" id="vGcal" target="_blank" rel="noopener">Google Agenda</a>
+<main>
+  <h1>Abdessadeq</h1>
+  <p class="sub" id="sub">arrive dans</p>
+  <div class="board" id="board" role="timer">
+    <div class="cell"><span class="num" id="h">--</span><span class="lab">heures</span></div>
+    <div class="cell"><span class="num" id="m">--</span><span class="lab">minutes</span></div>
+    <div class="cell"><span class="num" id="s">--</span><span class="lab">secondes</span></div>
   </div>
-  <p class="foot"><a id="vNew" href="./">Créer mon propre compte à rebours</a></p>
+  <p class="done" id="done" hidden>C'est l'heure !</p>
+  <p class="when">Rendez-vous <b>samedi 5 décembre à 15 h</b></p>
+  <p class="small">heure du Maroc</p>
+  <button class="btn" id="ics" type="button">Ajouter à mon agenda</button>
 </main>
-
-<main id="maker" hidden>
-  <h1>Ton compte à rebours</h1>
-  <p class="sub">Remplis, copie le lien, envoie-le sur WhatsApp. Le compteur tourne tout seul chez la personne qui l'ouvre.</p>
-  <form id="f" novalidate>
-    <label>Qui
-      <input id="iName" maxlength="40" placeholder="Prénom" autocomplete="given-name">
-    </label>
-    <label>Formule
-      <select id="iForm">
-        <option value="a">… arrive dans</option>
-        <option value="r">Rendez-vous avec … dans</option>
-        <option value="o">On se voit dans</option>
-        <option value="d">Départ dans</option>
-      </select>
-    </label>
-    <label>Jour
-      <input id="iDate" type="date" required>
-    </label>
-    <label>Heure
-      <input id="iTime" type="time" required>
-    </label>
-    <label class="full">Lieu (facultatif)
-      <input id="iPlace" maxlength="80" placeholder="Café, adresse, ville">
-    </label>
-    <label class="full">Un mot (facultatif)
-      <input id="iNote" maxlength="120" placeholder="Pense à prendre…">
-    </label>
-    <p class="err" id="iErr" hidden></p>
-  </form>
-  <div class="prev">
-    <p class="small">Aperçu</p>
-    <h1 id="pTitle" style="font-size:clamp(30px,6vw,46px)"></h1>
-    <p class="sub" id="pSub">dans</p>
-    <div id="pBoard" class="board"></div>
-  </div>
-  <div class="acts">
-    <a class="btn wa" id="mWa" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
-    <button class="btn main" id="mCopy" type="button">Copier le lien</button>
-    <a class="btn" id="mOpen">Ouvrir la page</a>
-  </div>
-  <p class="foot">Rien n'est enregistré sur un serveur : tout tient dans le lien.</p>
-</main>
-
-<div class="toast" id="toast" role="status"></div>
-
 <script>
 {
+  const T = Date.UTC(2026, 11, 5, 15, 0, 0); // samedi 5 décembre 2026, 15 h au Maroc (GMT)
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
-  const BASE = location.origin + location.pathname;
-  const viewerTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return 'UTC'; } })();
-
-  const phrase = (f, n) => {
-    n = (n || '').trim();
-    if (f === 'a' && n) return [n, 'arrive dans'];
-    if (f === 'r' && n) return ['Rendez-vous avec ' + n, 'dans'];
-    if (f === 'd') return [n ? 'Départ de ' + n : 'Départ', 'dans'];
-    return ['On se voit', 'dans'];
-  };
-  const tzLabel = z => z === 'Africa/Casablanca' ? 'heure du Maroc' : 'heure de ' + z.split('/').pop().replace(/_/g, ' ');
-  const fmtWhen = (t, z) => {
-    try {
-      return new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: z }).format(t).replace(' ', ' ');
-    } catch (e) { return new Date(t).toLocaleString('fr-FR'); }
-  };
-  const parts = ms => {
-    let s = Math.max(0, Math.floor(ms / 1000));
-    const d = Math.floor(s / 86400), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
-    return h < 100 ? [[h, 'heures'], [pad(m), 'minutes'], [pad(sec), 'secondes']]
-                   : [[d, 'jours'], [Math.floor(s % 86400 / 3600), 'heures'], [pad(m), 'minutes'], [pad(sec), 'secondes']];
-  };
-  const short = ms => {
-    const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
-    return h >= 100 ? Math.floor(h / 24) + ' j ' + (h % 24) + ' h' : h + ' h ' + pad(m) + ' min';
-  };
-  const drawBoard = (el, ms) => {
-    const p = parts(ms);
-    if (el.childElementCount !== p.length) {
-      el.style.setProperty('--n', p.length);
-      el.innerHTML = p.map(() => '<div class="cell"><span class="num"></span><span class="lab"></span></div>').join('');
+  const tick = () => {
+    const left = Math.floor((T - Date.now()) / 1000);
+    if (left <= 0) {
+      $('board').hidden = true; $('sub').hidden = true; $('done').hidden = false;
+      document.title = "Abdessadeq : c'est l'heure";
+      return;
     }
-    [...el.children].forEach((c, i) => { c.firstChild.textContent = p[i][0]; c.lastChild.textContent = p[i][1]; });
+    const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    $('h').textContent = h; $('m').textContent = pad(m); $('s').textContent = pad(s);
+    document.title = 'Abdessadeq dans ' + h + ' h ' + pad(m) + ' min';
+    setTimeout(tick, 1000 - (Date.now() % 1000));
   };
-  const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(() => t.classList.remove('on'), 1800); };
-  const copy = async text => {
-    try { await navigator.clipboard.writeText(text); toast('Lien copié'); }
-    catch (e) { window.prompt('Copie ce lien :', text); }
+  tick();
+  $('ics').onclick = () => {
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//compte-a-rebours//FR', 'BEGIN:VEVENT',
+      'UID:20261205T150000Z-abdessadeq@compte-a-rebours', 'DTSTAMP:20261203T000000Z',
+      'DTSTART:20261205T150000Z', 'DTEND:20261205T160000Z', 'SUMMARY:Rendez-vous avec Abdessadeq',
+      'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:Rendez-vous avec Abdessadeq', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'rendez-vous-samedi.ics';
+    document.body.appendChild(a); a.click(); a.remove();
   };
-  const read = () => {
-    const q = new URLSearchParams(location.hash.slice(1));
-    const t = Number(q.get('t'));
-    if (!t) return null;
-    return { t, n: q.get('n') || '', f: q.get('f') || 'a', z: q.get('z') || 'Africa/Casablanca', c: Number(q.get('c')) || 0, l: q.get('l') || '', m: q.get('m') || '' };
-  };
-  const link = o => {
-    const q = new URLSearchParams();
-    if (o.n) q.set('n', o.n);
-    q.set('f', o.f); q.set('t', o.t); q.set('z', o.z); q.set('c', o.c);
-    if (o.l) q.set('l', o.l);
-    if (o.m) q.set('m', o.m);
-    return BASE + '#' + q.toString();
-  };
-  const utc = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-
-  let timer = 0;
-
-  /* ---------- page du compte à rebours ---------- */
-  const showView = o => {
-    $('maker').hidden = true; $('view').hidden = false;
-    const [title, sub] = phrase(o.f, o.n);
-    $('vTitle').textContent = title; $('vSub').textContent = sub;
-    $('vWhen').textContent = fmtWhen(o.t, o.z);
-    $('vLocal').textContent = o.z !== viewerTz ? '(' + tzLabel(o.z) + ' ; chez toi : ' + fmtWhen(o.t, viewerTz) + ')' : '(' + tzLabel(o.z) + ')';
-    $('vWhere').hidden = !o.l;
-    if (o.l) {
-      const a = document.createElement('a');
-      a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.l);
-      a.target = '_blank'; a.rel = 'noopener'; a.textContent = o.l;
-      $('vWhere').replaceChildren('📍 ', a);
-    }
-    $('vNote').hidden = !o.m; $('vNote').textContent = o.m ? '« ' + o.m + ' »' : '';
-    const end = o.t + 3600e3;
-    $('vGcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
-      '&dates=' + utc(o.t) + '/' + utc(end) + (o.l ? '&location=' + encodeURIComponent(o.l) : '') + '&details=' + encodeURIComponent(location.href);
-    $('vIcs').onclick = () => {
-      const esc = s => s.replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
-      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//compte-a-rebours//FR', 'BEGIN:VEVENT',
-        'UID:' + o.t + '-' + Math.random().toString(36).slice(2) + '@compte-a-rebours', 'DTSTAMP:' + utc(Date.now()),
-        'DTSTART:' + utc(o.t), 'DTEND:' + utc(end), 'SUMMARY:' + esc(title),
-        o.l ? 'LOCATION:' + esc(o.l) : '', o.m ? 'DESCRIPTION:' + esc(o.m) : '',
-        'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(title), 'END:VALARM',
-        'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-      a.download = 'rendez-vous.ics'; document.body.appendChild(a); a.click(); a.remove();
-    };
-    $('vShare').onclick = async () => {
-      const text = title + ' ' + sub + ' ' + short(o.t - Date.now()) + ' ⏳';
-      if (navigator.share) { try { await navigator.share({ title, text, url: location.href }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-      copy(location.href);
-    };
-    const tick = () => {
-      const left = o.t - Date.now();
-      const over = left <= 0;
-      $('vBoard').hidden = over; $('vSub').hidden = over; $('vDone').hidden = !over;
-      if (!over) drawBoard($('vBoard'), left);
-      const span = o.c && o.t > o.c ? o.t - o.c : 0;
-      $('vBarWrap').hidden = !span || over; $('vPct').hidden = !span || over;
-      if (span && !over) {
-        const pct = Math.min(100, Math.max(0, (Date.now() - o.c) / span * 100));
-        $('vBar').style.width = pct.toFixed(1) + '%';
-        $('vPct').textContent = 'Déjà ' + Math.floor(pct) + ' % de l\'attente';
-      }
-      document.title = over ? title + ' : c\'est l\'heure' : title + ' ' + sub + ' ' + short(left);
-      if (!over) timer = setTimeout(tick, 1000 - (Date.now() % 1000));
-    };
-    clearTimeout(timer); tick();
-  };
-
-  /* ---------- créateur de lien ---------- */
-  const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) {} return v; };
-  const showMaker = () => {
-    $('view').hidden = true; $('maker').hidden = false;
-    document.title = 'Compte à rebours';
-    if (!$('iDate').value) {
-      const d = new Date(Date.now() + 86400e3);
-      $('iDate').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-      $('iTime').value = '15:00';
-      $('iName').value = store('cr-name') || '';
-    }
-    update();
-  };
-  let cur = null;
-  const update = () => {
-    const n = $('iName').value.trim(), f = $('iForm').value;
-    const [title, sub] = phrase(f, n);
-    $('pTitle').textContent = title; $('pSub').textContent = sub;
-    const t = new Date($('iDate').value + 'T' + ($('iTime').value || '00:00')).getTime();
-    const bad = !t || isNaN(t) ? 'Choisis un jour et une heure.' : t <= Date.now() ? 'Ce moment est déjà passé.' : '';
-    $('iErr').hidden = !bad; $('iErr').textContent = bad;
-    ['mWa', 'mCopy', 'mOpen'].forEach(id => { $(id).style.opacity = bad ? .45 : 1; $(id).style.pointerEvents = bad ? 'none' : ''; });
-    if (bad) { cur = null; drawBoard($('pBoard'), 0); return; }
-    cur = { n, f, t, z: viewerTz, c: Date.now(), l: $('iPlace').value.trim(), m: $('iNote').value.trim() };
-    const url = link(cur);
-    $('mOpen').href = url;
-    $('mWa').href = 'https://wa.me/?text=' + encodeURIComponent(title + ' ' + sub + ' ' + short(t - Date.now()) + ' ⏳\n' + url);
-    drawBoard($('pBoard'), t - Date.now());
-    store('cr-name', n);
-  };
-  $('f').addEventListener('input', update);
-  $('f').addEventListener('submit', e => e.preventDefault());
-  $('mCopy').onclick = () => { update(); if (cur) copy(link(cur)); };
-  setInterval(() => { if (!$('maker').hidden && cur) drawBoard($('pBoard'), cur.t - Date.now()); }, 1000);
-
-  const route = () => { const o = read(); o ? showView(o) : showMaker(); };
-  addEventListener('hashchange', route);
-  route();
 }
 </script>
 </body>
